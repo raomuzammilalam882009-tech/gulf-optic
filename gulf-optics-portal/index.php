@@ -13,6 +13,10 @@ if (empty($_SESSION['gulf_optics_logged_in'])) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gulf Optics — Order & Billing Portal</title>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+<link rel="apple-touch-icon" href="/assets/icon.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#101820">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
 </head>
 <body>
