@@ -4,7 +4,8 @@ ENV TZ=Asia/Karachi \
     APACHE_DOCUMENT_ROOT=/var/www/html
 
 RUN docker-php-ext-install pdo_mysql \
- && a2enmod headers \
+ && (a2dismod mpm_event mpm_worker 2>/dev/null || true) \
+ && a2enmod mpm_prefork headers \
  && ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 
 COPY docker/php.ini /usr/local/etc/php/conf.d/gulf-optics.ini
