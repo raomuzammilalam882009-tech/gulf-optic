@@ -1,18 +1,26 @@
 {
+  "id": "/",
   "name": "Gulf Optics Portal",
   "short_name": "Gulf Optics",
   "description": "Gulf Optics order and billing portal",
-  "start_url": "/",
+  "start_url": "/login.php",
   "scope": "/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#101820",
   "theme_color": "#101820",
   "icons": [
     {
       "src": "/assets/icon.svg",
-      "sizes": "any",
+      "sizes": "192x192 512x512",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ]
 }
