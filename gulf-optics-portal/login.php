@@ -1,4 +1,5 @@
 <?php
+session_name('GULFOPTICS_SESSION_V2');
 session_start();
 require_once __DIR__ . '/config.php';
 
@@ -6,6 +7,7 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $pw = $_POST['password'] ?? '';
     if ($pw === get_app_password()) {
+        session_regenerate_id(true);
         $_SESSION['gulf_optics_logged_in'] = true;
         header('Location: index.php');
         exit;
