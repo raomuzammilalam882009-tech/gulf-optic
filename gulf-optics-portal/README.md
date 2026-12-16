@@ -19,7 +19,7 @@ A PHP + MySQL portal for XAMPP: new orders, pending/delivered records with recei
 
 5. **Set your staff password.** Open `config.php` and change:
    ```php
-   define('APP_PASSWORD', 'gulfoptics@2026');
+   define('APP_PASSWORD', 'your-password');  // or set the APP_PASSWORD env var (preferred)
    ```
    to whatever password you want staff to use.
 

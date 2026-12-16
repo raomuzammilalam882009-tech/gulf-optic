@@ -35,7 +35,7 @@ if (!empty($_SESSION['gulf_optics_logged_in'])) {
     <input type="password" name="password" placeholder="Enter password" autofocus />
     <div class="login-err"><?= htmlspecialchars($error) ?></div>
     <button type="submit">Sign in</button>
-    <p class="login-hint">Forgot password? Change it from Settings once signed in, or edit APP_PASSWORD in config.php.</p>
+    <p class="login-hint">Forgot password? Change it from Settings once signed in, or ask the admin to set the APP_PASSWORD variable.</p>
   </form>
 </div>
 </body>

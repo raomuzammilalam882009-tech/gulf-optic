@@ -31,8 +31,10 @@ define('DB_USER', env_or('MYSQLUSER', env_or('DB_USER', 'root')));
 define('DB_PASS', env_or('MYSQLPASSWORD', env_or('DB_PASS', '')));   // default XAMPP MySQL password is blank
 
 // Staff sign-in password for the portal itself (not the database).
-// CHANGE THIS before putting real customer data on the site.
-define('APP_PASSWORD', env_or('APP_PASSWORD', 'gulfoptics@2026'));   // on Railway: set the APP_PASSWORD variable
+// Never hard-code it here: set the APP_PASSWORD environment variable
+// (on Railway: the APP_PASSWORD variable). If unset, sign-in is disabled
+// until a password has been saved via Settings.
+define('APP_PASSWORD', env_or('APP_PASSWORD', ''));
 
 function get_db() {
     static $pdo = null;
@@ -111,7 +113,9 @@ function get_app_password() {
     $stmt = $pdo->prepare('SELECT setting_value FROM app_settings WHERE setting_key = ?');
     $stmt->execute(['app_password']);
     $row = $stmt->fetch();
-    return $row ? $row['setting_value'] : APP_PASSWORD;
+    $pw = $row ? $row['setting_value'] : APP_PASSWORD;
+    // Empty means "not configured": return a value no input can equal.
+    return $pw === '' ? null : $pw;
 }
 
 function set_app_password($newPassword) {
