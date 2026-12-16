@@ -174,5 +174,14 @@ if (empty($_SESSION['gulf_optics_logged_in'])) {
 </div>
 
 <script src="assets/app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(error => {
+      console.error('Gulf Optics app setup failed:', error);
+    });
+  });
+}
+</script>
 </body>
 </html>
