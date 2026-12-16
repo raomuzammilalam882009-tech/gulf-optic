@@ -42,5 +42,14 @@ if (!empty($_SESSION['gulf_optics_logged_in'])) {
     <p class="login-hint">Forgot password? Change it from Settings once signed in, or ask the admin to set the APP_PASSWORD variable.</p>
   </form>
 </div>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(error => {
+      console.error('Gulf Optics app setup failed:', error);
+    });
+  });
+}
+</script>
 </body>
 </html>
