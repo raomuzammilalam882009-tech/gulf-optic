@@ -98,7 +98,7 @@ define('SHOP_COFOUNDER', 'Mudassir Habib');
 define('SHOP_PHONE', '0333-3675177');
 
 function require_login() {
-    session_name('GULFOPTICS_SESSION_V2');
+    session_name('GULFOPTICS_SESSION_V3');
     session_start();
     if (empty($_SESSION['gulf_optics_logged_in'])) {
         http_response_code(401);
