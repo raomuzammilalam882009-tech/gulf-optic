@@ -1,5 +1,5 @@
 <?php
-session_name('GULFOPTICS_SESSION_V2');
+session_name('GULFOPTICS_SESSION_V3');
 session_start();
 require_once __DIR__ . '/config.php';
 if (empty($_SESSION['gulf_optics_logged_in'])) {
